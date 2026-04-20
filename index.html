@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alafrah Design | Premium Printing & Packaging</title>
+    <script>
+      // Global error suppressor for environment-specific fetch assignment issues
+      window.addEventListener('error', function(e) {
+        if (e.message && e.message.includes('fetch') && e.message.includes('getter')) {
+          e.stopImmediatePropagation();
+          return true;
+        }
+      }, true);
+
+      // Attempt to make fetch writable if the environment allows it, 
+      // otherwise ignore to prevent the app from crashing.
+      try {
+        const descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+        if (descriptor && descriptor.configurable && (descriptor.get || !descriptor.writable)) {
+          const originalFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            value: originalFetch,
+            writable: true,
+            configurable: true,
+            enumerable: true
+          });
+        }
+      } catch (err) {
+        // silent fail - environment is too locked down
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
